@@ -1,0 +1,1401 @@
+<!doctype html>
+<!--
+  ============================================================================
+  DIGITAL BUSINESS CARD — GITHUB PAGES DEPLOYMENT README
+  ============================================================================
+  How to host this single-file site for free on GitHub Pages:
+  1. Create a new public repository on GitHub (for example: "interlocks").
+  2. Upload this `index.html` file and an `assets/` folder containing your
+     logo image (for example: `assets/logo.png`) to the root of the repo.
+  3. Open the `CONFIG` object near the top of the <script> section below and
+     update your logo path, WhatsApp number, email, and any service details.
+  4. In your GitHub repository, go to:
+     Settings -> Pages -> Build and deployment -> Source: "Deploy from a branch"
+     Select Branch: `main` and Folder: `/ (root)`, then click Save.
+  5. Your live digital business card will be published in ~1 minute at:
+     https://<your-username>.github.io/interlocks/
+  ============================================================================
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#004e7a" />
+    <meta name="color-scheme" content="light" />
+
+    <title>PaveCraft Interlocks – Digital Business Card</title>
+    <meta
+      name="description"
+      content="Premium interlock paving solutions, sales, and installation in Bantwala, Karnataka. Call, get directions, view services, or save contact details."
+    />
+
+    <!-- Open Graph / Social Share Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PaveCraft Interlocks" />
+    <meta property="og:title" content="PaveCraft Interlocks – Digital Business Card" />
+    <meta
+      property="og:description"
+      content="Premium interlock paving solutions, sales, and installation in Bantwala, Karnataka."
+    />
+    <meta property="og:image" content="assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png" />
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PaveCraft Interlocks – Digital Business Card" />
+    <meta
+      name="twitter:description"
+      content="Premium interlock paving solutions, sales, and installation in Bantwala, Karnataka."
+    />
+    <meta name="twitter:image" content="assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png" />
+
+    <!-- Structured Data (LocalBusiness) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "PaveCraft Interlocks",
+        "description": "Premium Interlock Paving Solutions • Sales • Installation",
+        "telephone": "+917259788063",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kadabettu, Vagga, Bantwal Taluk, D.K.",
+          "addressLocality": "Bantwala",
+          "addressRegion": "Karnataka",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 12.9278533,
+          "longitude": 75.0992803
+        },
+        "openingHours": "Mo-Sa 09:00-17:00",
+        "hasMap": "https://maps.app.goo.gl/SEWnD72EmBcui9Ep8"
+      }
+    </script>
+
+    <!-- Google Fonts: Outfit (display) & Plus Jakarta Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --brand: #004e7a;        /* primary: hero, buttons, icons, footer */
+        --brand-dark: #003a5c;   /* hover/pressed states */
+        --brand-tint: #e6f1f7;   /* light tint for card icon backgrounds and borders */
+        --white: #ffffff;        /* page background, text on brand areas */
+        --text: #0b1f2d;         /* body text on white */
+        --muted: #5b6b78;        /* secondary text */
+
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --radius-sm: 10px;
+        --shadow-card: 0 12px 32px rgba(0, 78, 122, 0.12);
+        --shadow-soft: 0 2px 10px rgba(0, 78, 122, 0.06);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--text);
+        background-color: var(--white);
+        -webkit-font-smoothing: antialiased;
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+
+      @media (min-width: 520px) {
+        body {
+          background-color: var(--brand-tint);
+          padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        }
+      }
+
+      .card-shell {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        background-color: var(--white);
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: cardEnter 420ms var(--ease) forwards;
+      }
+
+      @media (min-width: 520px) {
+        .card-shell {
+          border-radius: 26px;
+          box-shadow: var(--shadow-card);
+          border: 1px solid var(--brand-tint);
+        }
+      }
+
+      @keyframes cardEnter {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card-shell {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* 1. HERO */
+      .hero {
+        position: relative;
+        background-color: var(--brand);
+        color: var(--white);
+        text-align: center;
+        padding: calc(28px + env(safe-area-inset-top)) 22px 54px;
+      }
+
+      @media (min-width: 520px) {
+        .hero {
+          padding-top: 34px;
+        }
+      }
+
+      .hero-invocation {
+        margin: 0 0 14px;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--white);
+        opacity: 0.9;
+      }
+
+      .logo-frame {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background-color: var(--white);
+        border: 3px solid var(--brand-tint);
+        box-shadow: 0 8px 20px rgba(0, 58, 92, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .logo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8px;
+        display: block;
+      }
+
+      .logo-initials {
+        font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--brand);
+        user-select: none;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: clamp(1.45rem, 5.2vw, 1.85rem);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-wrap: balance;
+        color: var(--white);
+      }
+
+      .hero-tagline {
+        margin: 10px auto 0;
+        max-width: 34ch;
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: var(--white);
+        opacity: 0.94;
+      }
+
+      .hero-owner {
+        margin: 8px 0 0;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--brand-tint);
+      }
+
+      .hero-wave {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 30px;
+        display: block;
+      }
+
+      /* MAIN CONTENT */
+      .card-body {
+        padding: 10px 18px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .section-heading {
+        margin: 0 0 12px;
+        font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--brand);
+      }
+
+      /* 2. THREE LARGE ACTION BUTTONS */
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: -2px;
+      }
+
+      .action-btn {
+        min-height: 68px;
+        padding: 10px 8px;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--brand);
+        background-color: var(--white);
+        color: var(--brand);
+        text-decoration: none;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition:
+          background-color 160ms var(--ease),
+          color 160ms var(--ease),
+          border-color 160ms var(--ease),
+          transform 140ms var(--ease);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .action-btn--primary {
+        background-color: var(--brand);
+        color: var(--white);
+        border-color: var(--brand);
+      }
+
+      .action-btn--primary:hover:not(:disabled) {
+        background-color: var(--brand-dark);
+        border-color: var(--brand-dark);
+      }
+
+      .action-btn--secondary:hover:not(:disabled) {
+        background-color: var(--brand-tint);
+      }
+
+      .action-btn:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .action-btn:focus-visible,
+      .info-card:focus-visible,
+      .btn:focus-visible,
+      .share-btn:focus-visible,
+      .phone-pill:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      .action-btn:disabled,
+      .action-btn[aria-disabled="true"] {
+        background-color: var(--white);
+        border-color: var(--brand-tint);
+        color: var(--muted);
+        opacity: 0.62;
+        cursor: not-allowed;
+      }
+
+      .action-btn svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      /* 3. CONTACT INFO CARDS */
+      .info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .info-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px;
+        min-height: 56px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--brand-tint);
+        background-color: var(--white);
+        box-shadow: var(--shadow-soft);
+        text-decoration: none;
+        color: var(--text);
+        transition:
+          background-color 160ms var(--ease),
+          border-color 160ms var(--ease),
+          transform 140ms var(--ease);
+      }
+
+      a.info-card:hover {
+        background-color: var(--brand-tint);
+        border-color: var(--brand);
+      }
+
+      a.info-card:active {
+        transform: scale(0.99);
+      }
+
+      .info-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background-color: var(--brand-tint);
+        color: var(--brand);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .info-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .info-content {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .info-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+
+      .info-value {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text);
+        word-break: break-word;
+      }
+
+      .info-sub {
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .phone-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
+      }
+
+      .phone-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--brand);
+        text-decoration: none;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .phone-link:hover {
+        text-decoration: underline;
+        color: var(--brand-dark);
+      }
+
+      .info-chevron {
+        color: var(--brand);
+        align-self: center;
+        flex-shrink: 0;
+      }
+
+      /* 4. SERVICES SECTION */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      @media (max-width: 340px) {
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .service-card {
+        padding: 14px 12px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--brand-tint);
+        background-color: var(--white);
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .service-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-sm);
+        background-color: var(--brand-tint);
+        color: var(--brand);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .service-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .service-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--text);
+      }
+
+      .service-desc {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      /* 5. LOCATION */
+      .location-box {
+        padding: 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--brand-tint);
+        background-color: var(--white);
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .location-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .location-text {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .location-text strong {
+        display: block;
+        font-size: 14.5px;
+        color: var(--text);
+        margin-bottom: 2px;
+      }
+
+      /* SHARED BUTTON STYLES */
+      .btn {
+        min-height: 48px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--brand);
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 160ms var(--ease),
+          color 160ms var(--ease),
+          border-color 160ms var(--ease),
+          transform 140ms var(--ease);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .btn--primary {
+        background-color: var(--brand);
+        color: var(--white);
+      }
+
+      .btn--primary:hover:not(:disabled) {
+        background-color: var(--brand-dark);
+        border-color: var(--brand-dark);
+      }
+
+      .btn--secondary {
+        background-color: var(--white);
+        color: var(--brand);
+      }
+
+      .btn--secondary:hover:not(:disabled) {
+        background-color: var(--brand-tint);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        border-color: var(--brand-tint);
+        color: var(--muted);
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      /* 6. ACTION ROW */
+      .action-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      @media (max-width: 350px) {
+        .action-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* 7. SHARE CARD */
+      .share-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .share-btn {
+        min-height: 48px;
+        padding: 10px 8px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--brand-tint);
+        background-color: var(--white);
+        color: var(--brand);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition:
+          background-color 160ms var(--ease),
+          border-color 160ms var(--ease),
+          transform 140ms var(--ease);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .share-btn:hover {
+        background-color: var(--brand-tint);
+        border-color: var(--brand);
+      }
+
+      .share-btn:active {
+        transform: scale(0.97);
+      }
+
+      .share-btn svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+      }
+
+      /* 8. FOOTER */
+      .card-footer {
+        background-color: var(--brand);
+        color: var(--white);
+        text-align: center;
+        padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      }
+
+      @media (min-width: 520px) {
+        .card-footer {
+          padding-bottom: 22px;
+        }
+      }
+
+      .trust-line {
+        margin: 0 0 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: var(--white);
+      }
+
+      .copyright-line {
+        margin: 0;
+        font-size: 12px;
+        color: var(--brand-tint);
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: max(22px, env(safe-area-inset-bottom));
+        transform: translate(-50%, 16px);
+        background-color: var(--brand);
+        color: var(--white);
+        border: 1px solid var(--brand-tint);
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-size: 13.5px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0, 58, 92, 0.28);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+        z-index: 50;
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card-shell" aria-label="Digital Business Card">
+      <!-- 1. HERO -->
+      <header class="hero">
+        <p id="hero-invocation" class="hero-invocation" hidden></p>
+
+        <div class="logo-frame" id="logo-frame">
+          <img
+            id="hero-logo"
+            alt="PaveCraft Interlocks logo"
+            referrerpolicy="no-referrer"
+          />
+          <span id="hero-initials" class="logo-initials" hidden>PI</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">PaveCraft Interlocks</h1>
+        <p id="hero-tagline" class="hero-tagline"></p>
+        <p id="hero-owner" class="hero-owner" hidden></p>
+
+        <svg
+          class="hero-wave"
+          viewBox="0 0 480 30"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,12 C120,32 360,-4 480,14 L480,30 L0,30 Z"
+            fill="#ffffff"
+          />
+        </svg>
+      </header>
+
+      <div class="card-body">
+        <!-- 2. THREE LARGE ACTION BUTTONS -->
+        <section aria-label="Quick contact actions">
+          <div class="quick-actions" id="quick-actions"></div>
+        </section>
+
+        <!-- 3. CONTACT INFO CARDS -->
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading" class="section-heading">Contact Details</h2>
+          <div class="info-list" id="contact-list"></div>
+        </section>
+
+        <!-- 4. SERVICES -->
+        <section aria-labelledby="services-heading">
+          <h2 id="services-heading" class="section-heading">Our Services</h2>
+          <div class="services-grid" id="services-grid"></div>
+        </section>
+
+        <!-- 5. LOCATION -->
+        <section aria-labelledby="location-heading">
+          <h2 id="location-heading" class="section-heading">Location</h2>
+          <div class="location-box">
+            <div class="location-meta">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <p class="location-text" id="location-summary"></p>
+            </div>
+            <a
+              id="directions-btn"
+              class="btn btn--primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              <span>Get Directions</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 6. ACTION ROW -->
+        <section aria-label="Website and Save Contact">
+          <div class="action-row" id="action-row"></div>
+        </section>
+
+        <!-- 7. SHARE CARD -->
+        <section aria-labelledby="share-heading">
+          <h2 id="share-heading" class="section-heading">Share Card</h2>
+          <div class="share-grid">
+            <a
+              id="share-whatsapp"
+              class="share-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share card on WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              id="share-telegram"
+              class="share-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share card on Telegram"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              <span>Telegram</span>
+            </a>
+
+            <button
+              id="share-copy"
+              type="button"
+              class="share-btn"
+              aria-label="Copy digital card link"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 8. FOOTER -->
+      <footer class="card-footer">
+        <p id="footer-trust" class="trust-line"></p>
+        <p id="footer-copy" class="copyright-line"></p>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+    <script>
+      /**
+       * =====================================================================
+       * CONFIG — Edit your business details & placeholders here in one place
+       * =====================================================================
+       */
+      const CONFIG = {
+        // Business identity
+        businessName: "PaveCraft Interlocks",
+        tagline: "Premium Interlock Paving Solutions • Sales • Installation",
+        invocation: "", // Optional blessing/invocation above logo (e.g. "|| Sri Ganesha Prasanna ||")
+        ownerName: "Vijith Kumar",
+        initialsFallback: "PI",
+
+        // Logo path (for GitHub Pages, upload your logo to assets/logo.png and update this path)
+        logo: "assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png",
+
+        // Phone, WhatsApp & Email
+        countryCode: "+91",
+        primaryPhone: "7259788063",
+        secondaryPhone: "8088192915",
+        whatsappNumber: "", // PLACEHOLDER: digits only with country code, e.g. "917259788063"
+        whatsappGreeting:
+          "Hello! I came across your digital business card and would like to enquire about interlock paving.",
+        email: "[EMAIL]", // PLACEHOLDER: e.g. "contact@interlocks.in"
+
+        // Location & Business Hours
+        addressLine: "Kadabettu, Vagga, Bantwal Taluk, D.K.",
+        cityStateCountry: "Bantwala, Karnataka, India",
+        coordinates: { lat: 12.9278533, lng: 75.0992803 },
+        mapsUrl: "https://maps.app.goo.gl/SEWnD72EmBcui9Ep8",
+        hours: "9:00 AM – 5:00 PM",
+
+        // Website / Social Link
+        website: "https://www.instagram.com/pavecraft_interlock?hvrq=bWd6aHp6bXdyb2dy",
+        websiteLabel: "Visit Website",
+
+        // Services (edit titles, descriptions, or icon key: blocks | tiles | parking | walkway | kerb | driveway)
+        services: [
+          {
+            title: "Interlocking Paver Blocks",
+            description: "High-strength interlocking blocks built for heavy loads and durability.",
+            icon: "blocks"
+          },
+          {
+            title: "Paver Tiles",
+            description: "Weather-resistant outdoor tiles in clean finishes and modern patterns.",
+            icon: "tiles"
+          },
+          {
+            title: "Parking Tiles",
+            description: "Anti-skid, load-bearing tiles made for residential and commercial parking.",
+            icon: "parking"
+          },
+          {
+            title: "Walkway Pavers",
+            description: "Slip-safe paving crafted for garden paths, courtyards, and walkways.",
+            icon: "walkway"
+          },
+          {
+            title: "Kerbstones",
+            description: "Precision-cast concrete kerbstones for crisp borders and edge support.",
+            icon: "kerb"
+          },
+          {
+            title: "Driveway Paving",
+            description: "End-to-end paver supply and professional installation for driveways.",
+            icon: "driveway"
+          }
+        ],
+
+        // Footer
+        trustBadges: ["Quality Service", "Trusted Expertise", "Reliable Support"],
+        copyrightYear: new Date().getFullYear()
+      };
+
+      /* ---------------------------------------------------------------------
+         Helpers & Inline SVG Icons (no external libraries)
+      --------------------------------------------------------------------- */
+      function isPlaceholder(value) {
+        if (typeof value !== "string") return true;
+        const v = value.trim();
+        if (!v) return true;
+        if (/^\[.*\]$/.test(v)) return true;
+        if (/^(EMAIL|LOGO_FILE|INVOCATION_TEXT|WHATSAPP_NUMBER)$/i.test(v)) return true;
+        return false;
+      }
+
+      function toTelUri(phone) {
+        const digits = String(phone || "").replace(/[^\d+]/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("+")) return "tel:" + digits;
+        return "tel:" + (digits.length === 10 ? CONFIG.countryCode + digits : digits);
+      }
+
+      function formatDisplayPhone(phone) {
+        const digits = String(phone || "").replace(/\D/g, "");
+        if (digits.length === 10) {
+          return CONFIG.countryCode + " " + digits.slice(0, 5) + " " + digits.slice(5);
+        }
+        return String(phone || "").trim();
+      }
+
+      const ICONS = {
+        phone:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+        whatsapp:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>',
+        mail:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        mapPin:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        chevron:
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+        globe:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+        userPlus:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>',
+        blocks:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l4-3 4 3-4 3-4-3z"/><path d="M12 7l4-3 4 3-4 3-4-3z"/><path d="M8 14l4-3 4 3-4 3-4-3z"/><path d="M4 17l4-3 4 3-4 3-4-3z"/><path d="M12 17l4-3 4 3-4 3-4-3z"/></svg>',
+        tiles:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
+        parking:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>',
+        walkway:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21 9 3"/><path d="M17 21 15 3"/><path d="M8.4 9h7.2"/><path d="M7.7 15h8.6"/></svg>',
+        kerb:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18v4H3z"/><path d="M3 16l3-8h12l3 8"/><path d="M9 8v8"/><path d="M15 8v8"/></svg>',
+        driveway:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 8 5"/><path d="M20 19 16 5"/><path d="M12 6v3"/><path d="M12 12v3"/><path d="M12 18v1"/></svg>'
+      };
+
+      /* ---------------------------------------------------------------------
+         Render Hero
+      --------------------------------------------------------------------- */
+      function renderHero() {
+        const invEl = document.getElementById("hero-invocation");
+        if (!isPlaceholder(CONFIG.invocation)) {
+          invEl.textContent = CONFIG.invocation.trim();
+          invEl.hidden = false;
+        }
+
+        document.getElementById("hero-title").textContent = CONFIG.businessName;
+        document.getElementById("hero-tagline").textContent = CONFIG.tagline;
+
+        const ownerEl = document.getElementById("hero-owner");
+        if (!isPlaceholder(CONFIG.ownerName)) {
+          ownerEl.textContent = `${CONFIG.ownerName} • ${CONFIG.cityStateCountry}`;
+          ownerEl.hidden = false;
+        }
+
+        const logoImg = document.getElementById("hero-logo");
+        const initialsEl = document.getElementById("hero-initials");
+        initialsEl.textContent = CONFIG.initialsFallback || "PI";
+
+        const showInitialsFallback = () => {
+          logoImg.hidden = true;
+          initialsEl.hidden = false;
+        };
+
+        if (isPlaceholder(CONFIG.logo)) {
+          showInitialsFallback();
+        } else {
+          logoImg.alt = `${CONFIG.businessName} logo`;
+          logoImg.addEventListener("error", showInitialsFallback, { once: true });
+          logoImg.src = CONFIG.logo;
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Render Quick Action Buttons (Call, WhatsApp, Email)
+      --------------------------------------------------------------------- */
+      function createActionControl({ label, iconSvg, href, primary, external, title }) {
+        if (!href) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "action-btn action-btn--secondary";
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+          if (title) btn.title = title;
+          btn.innerHTML = `${iconSvg}<span>${label}</span>`;
+          return btn;
+        }
+
+        const link = document.createElement("a");
+        link.className = `action-btn ${primary ? "action-btn--primary" : "action-btn--secondary"}`;
+        link.href = href;
+        link.setAttribute("aria-label", label);
+        if (external) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        link.innerHTML = `${iconSvg}<span>${label}</span>`;
+        return link;
+      }
+
+      function renderQuickActions() {
+        const container = document.getElementById("quick-actions");
+        container.innerHTML = "";
+
+        const callHref = !isPlaceholder(CONFIG.primaryPhone)
+          ? toTelUri(CONFIG.primaryPhone)
+          : !isPlaceholder(CONFIG.secondaryPhone)
+          ? toTelUri(CONFIG.secondaryPhone)
+          : "";
+
+        const cleanWa = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+        const waHref =
+          !isPlaceholder(CONFIG.whatsappNumber) && cleanWa
+            ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(CONFIG.whatsappGreeting)}`
+            : "";
+
+        const emailHref = !isPlaceholder(CONFIG.email)
+          ? `mailto:${CONFIG.email.trim()}`
+          : "";
+
+        container.appendChild(
+          createActionControl({
+            label: "Call",
+            iconSvg: ICONS.phone,
+            href: callHref,
+            primary: true,
+            title: "Add phone number in CONFIG"
+          })
+        );
+
+        container.appendChild(
+          createActionControl({
+            label: "WhatsApp",
+            iconSvg: ICONS.whatsapp,
+            href: waHref,
+            primary: false,
+            external: true,
+            title: "Add WhatsApp number in CONFIG"
+          })
+        );
+
+        container.appendChild(
+          createActionControl({
+            label: "Email",
+            iconSvg: ICONS.mail,
+            href: emailHref,
+            primary: false,
+            title: "Add email address in CONFIG"
+          })
+        );
+      }
+
+      /* ---------------------------------------------------------------------
+         Render Contact Info Cards (Mobile, Email, Address)
+      --------------------------------------------------------------------- */
+      function renderContactCards() {
+        const list = document.getElementById("contact-list");
+        list.innerHTML = "";
+
+        // Mobile card
+        const hasPrimary = !isPlaceholder(CONFIG.primaryPhone);
+        const hasSecondary = !isPlaceholder(CONFIG.secondaryPhone);
+        if (hasPrimary || hasSecondary) {
+          const mobileCard = document.createElement("div");
+          mobileCard.className = "info-card";
+
+          const linksHtml = [
+            hasPrimary
+              ? `<a class="phone-link" href="${toTelUri(CONFIG.primaryPhone)}">${formatDisplayPhone(CONFIG.primaryPhone)}</a>`
+              : "",
+            hasSecondary
+              ? `<a class="phone-link" href="${toTelUri(CONFIG.secondaryPhone)}">${formatDisplayPhone(CONFIG.secondaryPhone)}</a>`
+              : ""
+          ]
+            .filter(Boolean)
+            .join("");
+
+          const ownerSub = !isPlaceholder(CONFIG.ownerName)
+            ? `<div class="info-sub">${CONFIG.ownerName} • Hours: ${CONFIG.hours}</div>`
+            : `<div class="info-sub">Hours: ${CONFIG.hours}</div>`;
+
+          mobileCard.innerHTML = `
+            <div class="info-icon">${ICONS.phone}</div>
+            <div class="info-content">
+              <div class="info-label">Mobile</div>
+              <div class="phone-links">${linksHtml}</div>
+              ${ownerSub}
+            </div>
+          `;
+          list.appendChild(mobileCard);
+        }
+
+        // Email card (hidden if placeholder, becomes tappable mailto: once filled)
+        if (!isPlaceholder(CONFIG.email)) {
+          const emailCard = document.createElement("a");
+          emailCard.className = "info-card";
+          emailCard.href = `mailto:${CONFIG.email.trim()}`;
+          emailCard.innerHTML = `
+            <div class="info-icon">${ICONS.mail}</div>
+            <div class="info-content">
+              <div class="info-label">Email</div>
+              <div class="info-value">${CONFIG.email.trim()}</div>
+            </div>
+            <span class="info-chevron">${ICONS.chevron}</span>
+          `;
+          list.appendChild(emailCard);
+        }
+
+        // Address card (opens Google Maps)
+        if (!isPlaceholder(CONFIG.addressLine)) {
+          const hasMap = !isPlaceholder(CONFIG.mapsUrl);
+          const addrCard = document.createElement(hasMap ? "a" : "div");
+          addrCard.className = "info-card";
+          if (hasMap) {
+            addrCard.href = CONFIG.mapsUrl;
+            addrCard.target = "_blank";
+            addrCard.rel = "noopener noreferrer";
+          }
+          addrCard.innerHTML = `
+            <div class="info-icon">${ICONS.mapPin}</div>
+            <div class="info-content">
+              <div class="info-label">Address</div>
+              <div class="info-value">${CONFIG.addressLine}</div>
+              <div class="info-sub">${CONFIG.cityStateCountry}</div>
+            </div>
+            ${hasMap ? `<span class="info-chevron">${ICONS.chevron}</span>` : ""}
+          `;
+          list.appendChild(addrCard);
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Render Services Grid
+      --------------------------------------------------------------------- */
+      function renderServices() {
+        const grid = document.getElementById("services-grid");
+        grid.innerHTML = "";
+
+        CONFIG.services.forEach((service) => {
+          const card = document.createElement("article");
+          card.className = "service-card";
+          const iconSvg = ICONS[service.icon] || ICONS.blocks;
+          card.innerHTML = `
+            <div class="service-icon">${iconSvg}</div>
+            <h3 class="service-title"></h3>
+            <p class="service-desc"></p>
+          `;
+          card.querySelector(".service-title").textContent = service.title;
+          card.querySelector(".service-desc").textContent = service.description;
+          grid.appendChild(card);
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         Render Location & Directions
+      --------------------------------------------------------------------- */
+      function renderLocation() {
+        const summary = document.getElementById("location-summary");
+        summary.innerHTML = `<strong>${CONFIG.cityStateCountry}</strong>${CONFIG.addressLine} • ${CONFIG.hours}`;
+
+        const dirBtn = document.getElementById("directions-btn");
+        if (!isPlaceholder(CONFIG.mapsUrl)) {
+          dirBtn.href = CONFIG.mapsUrl;
+        } else {
+          dirBtn.hidden = true;
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Render Action Row (Visit Website + Save Contact .vcf)
+      --------------------------------------------------------------------- */
+      function escapeVCard(value) {
+        return String(value || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/\n/g, "\\n")
+          .replace(/;/g, "\\;")
+          .replace(/,/g, "\\,");
+      }
+
+      function normalizePhoneForVCard(phone) {
+        const digits = String(phone || "").replace(/[^\d+]/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("+")) return digits;
+        return digits.length === 10 ? CONFIG.countryCode + digits : digits;
+      }
+
+      function downloadVCard() {
+        const fullName = !isPlaceholder(CONFIG.ownerName)
+          ? CONFIG.ownerName.trim()
+          : CONFIG.businessName;
+
+        const lines = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `FN:${escapeVCard(fullName)}`,
+          `ORG:${escapeVCard(CONFIG.businessName)}`
+        ];
+
+        if (!isPlaceholder(CONFIG.ownerName)) {
+          lines.push(`TITLE:${escapeVCard("Proprietor")}`);
+        }
+        if (!isPlaceholder(CONFIG.primaryPhone)) {
+          lines.push(`TEL;TYPE=CELL,VOICE:${normalizePhoneForVCard(CONFIG.primaryPhone)}`);
+        }
+        if (!isPlaceholder(CONFIG.secondaryPhone)) {
+          lines.push(`TEL;TYPE=WORK,VOICE:${normalizePhoneForVCard(CONFIG.secondaryPhone)}`);
+        }
+        if (!isPlaceholder(CONFIG.email)) {
+          lines.push(`EMAIL;TYPE=INTERNET,WORK:${CONFIG.email.trim()}`);
+        }
+        if (!isPlaceholder(CONFIG.addressLine)) {
+          lines.push(
+            `ADR;TYPE=WORK:;;${escapeVCard(CONFIG.addressLine)};${escapeVCard(CONFIG.cityStateCountry)};;;India`
+          );
+        }
+        if (!isPlaceholder(CONFIG.website)) {
+          lines.push(`URL:${CONFIG.website.trim()}`);
+        }
+        if (CONFIG.coordinates) {
+          lines.push(`GEO:${CONFIG.coordinates.lat};${CONFIG.coordinates.lng}`);
+        }
+
+        const noteParts = [
+          CONFIG.tagline,
+          CONFIG.hours ? `Hours: ${CONFIG.hours}` : "",
+          !isPlaceholder(CONFIG.mapsUrl) ? `Directions: ${CONFIG.mapsUrl}` : ""
+        ].filter(Boolean);
+
+        if (noteParts.length) {
+          lines.push(`NOTE:${escapeVCard(noteParts.join(" | "))}`);
+        }
+        lines.push("END:VCARD");
+
+        const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        const safeFileName = CONFIG.businessName.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "contact";
+        anchor.href = url;
+        anchor.download = `${safeFileName}.vcf`;
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Contact card saved!");
+      }
+
+      function renderActionRow() {
+        const row = document.getElementById("action-row");
+        row.innerHTML = "";
+
+        if (!isPlaceholder(CONFIG.website)) {
+          const visitLink = document.createElement("a");
+          visitLink.className = "btn btn--secondary";
+          visitLink.href = CONFIG.website.trim();
+          visitLink.target = "_blank";
+          visitLink.rel = "noopener noreferrer";
+          visitLink.innerHTML = `${ICONS.globe}<span>${CONFIG.websiteLabel || "Visit Website"}</span>`;
+          row.appendChild(visitLink);
+        } else {
+          const disabledVisit = document.createElement("button");
+          disabledVisit.type = "button";
+          disabledVisit.className = "btn btn--secondary";
+          disabledVisit.disabled = true;
+          disabledVisit.title = "Add website URL in CONFIG";
+          disabledVisit.innerHTML = `${ICONS.globe}<span>${CONFIG.websiteLabel || "Visit Website"}</span>`;
+          row.appendChild(disabledVisit);
+        }
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "btn btn--primary";
+        saveBtn.innerHTML = `${ICONS.userPlus}<span>Save Contact</span>`;
+        saveBtn.addEventListener("click", downloadVCard);
+        row.appendChild(saveBtn);
+      }
+
+      /* ---------------------------------------------------------------------
+         Share Card & Toast
+      --------------------------------------------------------------------- */
+      let toastTimer = null;
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("is-visible");
+        }, 2000);
+      }
+
+      function setupShare() {
+        const pageUrl = window.location.href;
+        const shareText = `${CONFIG.businessName} — ${CONFIG.tagline}`;
+
+        document.getElementById("share-whatsapp").href =
+          `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${pageUrl}`)}`;
+
+        document.getElementById("share-telegram").href =
+          `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(shareText)}`;
+
+        document.getElementById("share-copy").addEventListener("click", async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(pageUrl);
+            } else {
+              const tempInput = document.createElement("input");
+              tempInput.value = pageUrl;
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              document.execCommand("copy");
+              document.body.removeChild(tempInput);
+            }
+            showToast("Copied!");
+          } catch {
+            showToast("Copy unavailable");
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         Render Footer
+      --------------------------------------------------------------------- */
+      function renderFooter() {
+        document.getElementById("footer-trust").textContent = CONFIG.trustBadges.join(" | ");
+        document.getElementById("footer-copy").textContent =
+          `© ${CONFIG.copyrightYear} ${CONFIG.businessName}. All rights reserved.`;
+      }
+
+      /* ---------------------------------------------------------------------
+         Initialize
+      --------------------------------------------------------------------- */
+      document.addEventListener("DOMContentLoaded", () => {
+        renderHero();
+        renderQuickActions();
+        renderContactCards();
+        renderServices();
+        renderLocation();
+        renderActionRow();
+        setupShare();
+        renderFooter();
+      });
+    </script>
+  </body>
+</html>

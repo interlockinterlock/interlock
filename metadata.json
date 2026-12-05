@@ -1,0 +1,6 @@
+{
+  "name": "PaveCraft Interlocks – Digital Business Card",
+  "description": "Mobile-first digital business card for PaveCraft Interlocks in Bantwala, Karnataka — quick call, WhatsApp, email, services, directions, and one-tap vCard download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
