@@ -26,7 +26,7 @@
     <title>PaveCraft Interlocks – Digital Business Card</title>
     <meta
       name="description"
-      content="Premium interlock paving solutions, sales, and installation in Bantwala, Karnataka. Call, get directions, view services, or save contact details."
+      content="Premium interlock paving solutions, sales, and installation in Bantwala, Karnataka. Call, WhatsApp, get directions, or save contact details."
     />
 
     <!-- Open Graph / Social Share Tags -->
@@ -37,7 +37,7 @@
       property="og:description"
       content="Premium interlock paving solutions, sales, and installation in Bantwala, Karnataka."
     />
-    <meta property="og:image" content="assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png" />
+    <meta property="og:image" content="/assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png" />
 
     <!-- Twitter Card Tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,7 +46,7 @@
       name="twitter:description"
       content="Premium interlock paving solutions, sales, and installation in Bantwala, Karnataka."
     />
-    <meta name="twitter:image" content="assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png" />
+    <meta name="twitter:image" content="/assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png" />
 
     <!-- Structured Data (LocalBusiness) -->
     <script type="application/ld+json">
@@ -90,11 +90,13 @@
         --text: #0b1f2d;         /* body text on white */
         --muted: #5b6b78;        /* secondary text */
 
-        --radius-lg: 20px;
+        --radius-xl: 24px;
+        --radius-lg: 18px;
         --radius-md: 14px;
         --radius-sm: 10px;
-        --shadow-card: 0 12px 32px rgba(0, 78, 122, 0.12);
-        --shadow-soft: 0 2px 10px rgba(0, 78, 122, 0.06);
+        --shadow-card: 0 24px 60px rgba(0, 78, 122, 0.14);
+        --shadow-dock: 0 14px 34px rgba(0, 78, 122, 0.15);
+        --shadow-hover: 0 10px 24px rgba(0, 78, 122, 0.1);
         --ease: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -125,7 +127,10 @@
       @media (min-width: 520px) {
         body {
           background-color: var(--brand-tint);
-          padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+          background-image:
+            radial-gradient(circle at 12% 8%, rgba(0, 78, 122, 0.08) 0%, transparent 42%),
+            radial-gradient(circle at 88% 92%, rgba(0, 78, 122, 0.1) 0%, transparent 46%);
+          padding: max(28px, env(safe-area-inset-top)) 16px max(36px, env(safe-area-inset-bottom));
         }
       }
 
@@ -136,19 +141,19 @@
         background-color: var(--white);
         overflow: hidden;
         opacity: 0;
-        transform: translateY(10px);
-        animation: cardEnter 420ms var(--ease) forwards;
+        transform: translateY(12px);
+        animation: fadeUp 460ms var(--ease) forwards;
       }
 
       @media (min-width: 520px) {
         .card-shell {
-          border-radius: 26px;
+          border-radius: 30px;
           box-shadow: var(--shadow-card);
-          border: 1px solid var(--brand-tint);
+          border: 1px solid rgba(0, 78, 122, 0.08);
         }
       }
 
-      @keyframes cardEnter {
+      @keyframes fadeUp {
         to {
           opacity: 1;
           transform: translateY(0);
@@ -166,38 +171,67 @@
         }
       }
 
-      /* 1. HERO */
+      /* 1. MODERN MINIMAL HERO */
       .hero {
         position: relative;
-        background-color: var(--brand);
+        background: linear-gradient(155deg, var(--brand) 0%, var(--brand-dark) 100%);
         color: var(--white);
         text-align: center;
-        padding: calc(28px + env(safe-area-inset-top)) 22px 54px;
+        padding: calc(32px + env(safe-area-inset-top)) 24px 68px;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.45;
+        pointer-events: none;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        top: -120px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(230, 241, 247, 0.16) 0%, transparent 70%);
+        pointer-events: none;
       }
 
       @media (min-width: 520px) {
         .hero {
-          padding-top: 34px;
+          padding-top: 38px;
         }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
       }
 
       .hero-invocation {
         margin: 0 0 14px;
         font-size: 12.5px;
         font-weight: 500;
-        letter-spacing: 0.04em;
-        color: var(--white);
-        opacity: 0.9;
+        letter-spacing: 0.05em;
+        color: var(--brand-tint);
       }
 
       .logo-frame {
-        width: 100px;
-        height: 100px;
-        margin: 0 auto 16px;
+        width: 112px;
+        height: 112px;
+        margin: 0 auto 18px;
         border-radius: 50%;
         background-color: var(--white);
-        border: 3px solid var(--brand-tint);
-        box-shadow: 0 8px 20px rgba(0, 58, 92, 0.35);
+        box-shadow:
+          0 0 0 6px rgba(255, 255, 255, 0.14),
+          0 14px 30px rgba(0, 58, 92, 0.42);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -208,13 +242,13 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        padding: 8px;
+        padding: 10px;
         display: block;
       }
 
       .logo-initials {
         font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 30px;
+        font-size: 32px;
         font-weight: 700;
         letter-spacing: 0.04em;
         color: var(--brand);
@@ -224,10 +258,10 @@
       .hero-title {
         margin: 0;
         font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: clamp(1.45rem, 5.2vw, 1.85rem);
+        font-size: clamp(1.48rem, 5.4vw, 1.9rem);
         font-weight: 700;
-        line-height: 1.18;
-        letter-spacing: 0.04em;
+        line-height: 1.15;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         text-wrap: balance;
         color: var(--white);
@@ -238,16 +272,16 @@
         max-width: 34ch;
         font-size: 13.5px;
         font-weight: 500;
-        line-height: 1.45;
-        color: var(--white);
-        opacity: 0.94;
+        line-height: 1.5;
+        color: var(--brand-tint);
       }
 
       .hero-owner {
         margin: 8px 0 0;
         font-size: 12.5px;
         font-weight: 500;
-        color: var(--brand-tint);
+        color: var(--white);
+        opacity: 0.85;
       }
 
       .hero-wave {
@@ -256,45 +290,67 @@
         right: 0;
         bottom: -1px;
         width: 100%;
-        height: 30px;
+        height: 32px;
         display: block;
+        pointer-events: none;
       }
 
-      /* MAIN CONTENT */
+      /* BODY CONTAINER */
       .card-body {
-        padding: 10px 18px 28px;
+        padding: 0 20px 30px;
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 28px;
       }
 
-      .section-heading {
+      .section-title {
         margin: 0 0 12px;
         font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 16px;
+        font-size: 15.5px;
         font-weight: 700;
         letter-spacing: 0.01em;
-        color: var(--brand);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
       }
 
-      /* 2. THREE LARGE ACTION BUTTONS */
+      .section-sub {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 2. FLOATING QUICK-ACTION DOCK */
+      .dock-wrap {
+        position: relative;
+        z-index: 2;
+        margin-top: -34px;
+      }
+
       .quick-actions {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: -2px;
+        gap: 8px;
+        padding: 8px;
+        background-color: var(--white);
+        border-radius: 20px;
+        box-shadow: var(--shadow-dock);
+        border: 1px solid rgba(0, 78, 122, 0.08);
       }
 
       .action-btn {
-        min-height: 68px;
-        padding: 10px 8px;
+        min-height: 66px;
+        padding: 10px 6px;
         border-radius: var(--radius-md);
-        border: 1.5px solid var(--brand);
-        background-color: var(--white);
+        border: 1.5px solid transparent;
+        background-color: var(--brand-tint);
         color: var(--brand);
         text-decoration: none;
         font-family: inherit;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         display: flex;
         flex-direction: column;
@@ -306,23 +362,29 @@
           background-color 160ms var(--ease),
           color 160ms var(--ease),
           border-color 160ms var(--ease),
-          transform 140ms var(--ease);
+          transform 160ms var(--ease);
         -webkit-tap-highlight-color: transparent;
       }
 
       .action-btn--primary {
         background-color: var(--brand);
         color: var(--white);
-        border-color: var(--brand);
       }
 
       .action-btn--primary:hover:not(:disabled) {
         background-color: var(--brand-dark);
-        border-color: var(--brand-dark);
+        transform: translateY(-1px);
+      }
+
+      .action-btn--secondary {
+        background-color: var(--white);
+        border-color: var(--brand);
+        color: var(--brand);
       }
 
       .action-btn--secondary:hover:not(:disabled) {
         background-color: var(--brand-tint);
+        transform: translateY(-1px);
       }
 
       .action-btn:active:not(:disabled) {
@@ -333,7 +395,7 @@
       .info-card:focus-visible,
       .btn:focus-visible,
       .share-btn:focus-visible,
-      .phone-pill:focus-visible {
+      .phone-link:focus-visible {
         outline: 2px solid var(--brand);
         outline-offset: 2px;
       }
@@ -343,13 +405,13 @@
         background-color: var(--white);
         border-color: var(--brand-tint);
         color: var(--muted);
-        opacity: 0.62;
+        opacity: 0.55;
         cursor: not-allowed;
       }
 
       .action-btn svg {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         flex-shrink: 0;
       }
 
@@ -362,35 +424,36 @@
 
       .info-card {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: 14px;
         padding: 14px;
-        min-height: 56px;
-        border-radius: var(--radius-md);
+        min-height: 60px;
+        border-radius: var(--radius-lg);
         border: 1px solid var(--brand-tint);
         background-color: var(--white);
-        box-shadow: var(--shadow-soft);
         text-decoration: none;
         color: var(--text);
         transition:
           background-color 160ms var(--ease),
           border-color 160ms var(--ease),
-          transform 140ms var(--ease);
+          box-shadow 160ms var(--ease),
+          transform 160ms var(--ease);
       }
 
       a.info-card:hover {
-        background-color: var(--brand-tint);
         border-color: var(--brand);
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-1px);
       }
 
-      a.info-card:active {
-        transform: scale(0.99);
+      a.info-card:hover .info-chevron {
+        transform: translateX(3px);
       }
 
       .info-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
         background-color: var(--brand-tint);
         color: var(--brand);
         display: flex;
@@ -410,7 +473,7 @@
       }
 
       .info-label {
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
         color: var(--muted);
         margin-bottom: 2px;
@@ -424,15 +487,15 @@
       }
 
       .info-sub {
-        margin-top: 4px;
-        font-size: 13px;
+        margin-top: 2px;
+        font-size: 12.5px;
         color: var(--muted);
       }
 
       .phone-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 14px;
+        gap: 4px 14px;
         align-items: center;
       }
 
@@ -454,11 +517,11 @@
 
       .info-chevron {
         color: var(--brand);
-        align-self: center;
         flex-shrink: 0;
+        transition: transform 160ms var(--ease);
       }
 
-      /* 4. SERVICES SECTION */
+      /* 4. MODERN SOFT-TINT SERVICES GRID */
       .services-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -472,25 +535,37 @@
       }
 
       .service-card {
-        padding: 14px 12px;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--brand-tint);
-        background-color: var(--white);
-        box-shadow: var(--shadow-soft);
+        padding: 15px 13px;
+        border-radius: var(--radius-lg);
+        background-color: var(--brand-tint);
+        border: 1px solid transparent;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
+        transition:
+          background-color 180ms var(--ease),
+          border-color 180ms var(--ease),
+          box-shadow 180ms var(--ease),
+          transform 180ms var(--ease);
+      }
+
+      .service-card:hover {
+        background-color: var(--white);
+        border-color: var(--brand);
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-2px);
       }
 
       .service-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: var(--radius-sm);
-        background-color: var(--brand-tint);
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background-color: var(--white);
         color: var(--brand);
         display: flex;
         align-items: center;
         justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 78, 122, 0.08);
       }
 
       .service-icon svg {
@@ -513,45 +588,83 @@
         color: var(--muted);
       }
 
-      /* 5. LOCATION */
-      .location-box {
-        padding: 16px;
-        border-radius: var(--radius-md);
+      /* 5. CLEAN MODERN LOCATION CARD */
+      .location-card {
+        border-radius: var(--radius-xl);
         border: 1px solid var(--brand-tint);
         background-color: var(--white);
-        box-shadow: var(--shadow-soft);
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px rgba(0, 78, 122, 0.05);
       }
 
-      .location-meta {
+      .location-visual {
+        position: relative;
+        height: 92px;
+        background-color: var(--brand-tint);
         display: flex;
         align-items: center;
-        gap: 10px;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .location-rings {
+        position: relative;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: var(--brand);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 0 0 8px rgba(0, 78, 122, 0.12),
+          0 0 0 18px rgba(0, 78, 122, 0.06);
+      }
+
+      .location-rings svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .location-coords {
+        position: absolute;
+        right: 12px;
+        bottom: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--brand);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .location-content {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
       }
 
       .location-text {
-        font-size: 13.5px;
-        color: var(--muted);
         margin: 0;
+        font-size: 13px;
+        color: var(--muted);
       }
 
       .location-text strong {
         display: block;
-        font-size: 14.5px;
+        font-size: 15px;
         color: var(--text);
         margin-bottom: 2px;
       }
 
-      /* SHARED BUTTON STYLES */
+      /* SHARED MODERN BUTTONS */
       .btn {
         min-height: 48px;
         padding: 12px 16px;
         border-radius: var(--radius-md);
         border: 1.5px solid var(--brand);
         font-family: inherit;
-        font-size: 14.5px;
+        font-size: 14px;
         font-weight: 600;
         text-decoration: none;
         display: inline-flex;
@@ -564,7 +677,8 @@
           background-color 160ms var(--ease),
           color 160ms var(--ease),
           border-color 160ms var(--ease),
-          transform 140ms var(--ease);
+          transform 160ms var(--ease),
+          box-shadow 160ms var(--ease);
         -webkit-tap-highlight-color: transparent;
       }
 
@@ -576,6 +690,8 @@
       .btn--primary:hover:not(:disabled) {
         background-color: var(--brand-dark);
         border-color: var(--brand-dark);
+        box-shadow: 0 6px 16px rgba(0, 78, 122, 0.22);
+        transform: translateY(-1px);
       }
 
       .btn--secondary {
@@ -585,6 +701,7 @@
 
       .btn--secondary:hover:not(:disabled) {
         background-color: var(--brand-tint);
+        transform: translateY(-1px);
       }
 
       .btn:active:not(:disabled) {
@@ -626,10 +743,10 @@
 
       .share-btn {
         min-height: 48px;
-        padding: 10px 8px;
+        padding: 10px 6px;
         border-radius: var(--radius-md);
-        border: 1px solid var(--brand-tint);
-        background-color: var(--white);
+        border: 1px solid transparent;
+        background-color: var(--brand-tint);
         color: var(--brand);
         font-family: inherit;
         font-size: 13px;
@@ -642,14 +759,15 @@
         cursor: pointer;
         transition:
           background-color 160ms var(--ease),
-          border-color 160ms var(--ease),
-          transform 140ms var(--ease);
+          color 160ms var(--ease),
+          transform 160ms var(--ease);
         -webkit-tap-highlight-color: transparent;
       }
 
       .share-btn:hover {
-        background-color: var(--brand-tint);
-        border-color: var(--brand);
+        background-color: var(--brand);
+        color: var(--white);
+        transform: translateY(-1px);
       }
 
       .share-btn:active {
@@ -662,17 +780,17 @@
         flex-shrink: 0;
       }
 
-      /* 8. FOOTER */
+      /* 8. CLEAN FOOTER */
       .card-footer {
-        background-color: var(--brand);
+        background: linear-gradient(155deg, var(--brand) 0%, var(--brand-dark) 100%);
         color: var(--white);
         text-align: center;
-        padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+        padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
       }
 
       @media (min-width: 520px) {
         .card-footer {
-          padding-bottom: 22px;
+          padding-bottom: 26px;
         }
       }
 
@@ -680,7 +798,7 @@
         margin: 0 0 8px;
         font-size: 12.5px;
         font-weight: 600;
-        letter-spacing: 0.01em;
+        letter-spacing: 0.02em;
         color: var(--white);
       }
 
@@ -700,10 +818,10 @@
         color: var(--white);
         border: 1px solid var(--brand-tint);
         border-radius: 999px;
-        padding: 10px 18px;
+        padding: 10px 20px;
         font-size: 13.5px;
         font-weight: 600;
-        box-shadow: 0 8px 24px rgba(0, 58, 92, 0.28);
+        box-shadow: 0 10px 26px rgba(0, 58, 92, 0.3);
         opacity: 0;
         pointer-events: none;
         transition: opacity 180ms var(--ease), transform 180ms var(--ease);
@@ -724,29 +842,32 @@
     <main class="card-shell" aria-label="Digital Business Card">
       <!-- 1. HERO -->
       <header class="hero">
-        <p id="hero-invocation" class="hero-invocation" hidden></p>
+        <div class="hero-inner">
+          <p id="hero-invocation" class="hero-invocation" hidden></p>
 
-        <div class="logo-frame" id="logo-frame">
-          <img
-            id="hero-logo"
-            alt="PaveCraft Interlocks logo"
-            referrerpolicy="no-referrer"
-          />
-          <span id="hero-initials" class="logo-initials" hidden>PI</span>
+          <div class="logo-frame" id="logo-frame">
+            <img
+              id="hero-logo"
+              src="/assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png"
+              alt="PaveCraft Interlocks logo"
+              referrerpolicy="no-referrer"
+            />
+            <span id="hero-initials" class="logo-initials" hidden>PI</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">PaveCraft Interlocks</h1>
+          <p id="hero-tagline" class="hero-tagline"></p>
+          <p id="hero-owner" class="hero-owner" hidden></p>
         </div>
-
-        <h1 id="hero-title" class="hero-title">PaveCraft Interlocks</h1>
-        <p id="hero-tagline" class="hero-tagline"></p>
-        <p id="hero-owner" class="hero-owner" hidden></p>
 
         <svg
           class="hero-wave"
-          viewBox="0 0 480 30"
+          viewBox="0 0 480 32"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <path
-            d="M0,12 C120,32 360,-4 480,14 L480,30 L0,30 Z"
+            d="M0,4 Q240,42 480,4 L480,32 L0,32 Z"
             fill="#ffffff"
           />
         </svg>
@@ -754,46 +875,56 @@
 
       <div class="card-body">
         <!-- 2. THREE LARGE ACTION BUTTONS -->
-        <section aria-label="Quick contact actions">
+        <section class="dock-wrap" aria-label="Quick contact actions">
           <div class="quick-actions" id="quick-actions"></div>
         </section>
 
         <!-- 3. CONTACT INFO CARDS -->
         <section aria-labelledby="contact-heading">
-          <h2 id="contact-heading" class="section-heading">Contact Details</h2>
+          <h2 id="contact-heading" class="section-title">
+            <span>Contact Details</span>
+            <span class="section-sub" id="hours-badge"></span>
+          </h2>
           <div class="info-list" id="contact-list"></div>
         </section>
 
         <!-- 4. SERVICES -->
         <section aria-labelledby="services-heading">
-          <h2 id="services-heading" class="section-heading">Our Services</h2>
+          <h2 id="services-heading" class="section-title">
+            <span>Services</span>
+            <span class="section-sub">Sales &amp; Installation</span>
+          </h2>
           <div class="services-grid" id="services-grid"></div>
         </section>
 
         <!-- 5. LOCATION -->
         <section aria-labelledby="location-heading">
-          <h2 id="location-heading" class="section-heading">Location</h2>
-          <div class="location-box">
-            <div class="location-meta">
-              <div class="info-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <h2 id="location-heading" class="section-title">Location</h2>
+          <div class="location-card">
+            <div class="location-visual" aria-hidden="true">
+              <div class="location-rings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </div>
-              <p class="location-text" id="location-summary"></p>
+              <span class="location-coords" id="location-coords"></span>
             </div>
-            <a
-              id="directions-btn"
-              class="btn btn--primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="3 11 22 2 13 21 11 13 3 11" />
-              </svg>
-              <span>Get Directions</span>
-            </a>
+
+            <div class="location-content">
+              <p class="location-text" id="location-summary"></p>
+              <a
+                id="directions-btn"
+                class="btn btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                <span>Get Directions</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -804,7 +935,7 @@
 
         <!-- 7. SHARE CARD -->
         <section aria-labelledby="share-heading">
-          <h2 id="share-heading" class="section-heading">Share Card</h2>
+          <h2 id="share-heading" class="section-title">Share Card</h2>
           <div class="share-grid">
             <a
               id="share-whatsapp"
@@ -873,13 +1004,13 @@
         initialsFallback: "PI",
 
         // Logo path (for GitHub Pages, upload your logo to assets/logo.png and update this path)
-        logo: "assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png",
+        logo: "/assets/aistudio/Pavecraft_Green_Leaf_Emblem_Logo_2f7f6d70.png",
 
         // Phone, WhatsApp & Email
         countryCode: "+91",
         primaryPhone: "7259788063",
         secondaryPhone: "8088192915",
-        whatsappNumber: "", // PLACEHOLDER: digits only with country code, e.g. "917259788063"
+        whatsappNumber: "918088192915", // Digits only with country code, e.g. "918088192915"
         whatsappGreeting:
           "Hello! I came across your digital business card and would like to enquire about interlock paving.",
         email: "[EMAIL]", // PLACEHOLDER: e.g. "contact@interlocks.in"
@@ -899,32 +1030,32 @@
         services: [
           {
             title: "Interlocking Paver Blocks",
-            description: "High-strength interlocking blocks built for heavy loads and durability.",
+            description: "High-strength blocks built for heavy loads and durability.",
             icon: "blocks"
           },
           {
             title: "Paver Tiles",
-            description: "Weather-resistant outdoor tiles in clean finishes and modern patterns.",
+            description: "Weather-resistant outdoor tiles in clean modern finishes.",
             icon: "tiles"
           },
           {
             title: "Parking Tiles",
-            description: "Anti-skid, load-bearing tiles made for residential and commercial parking.",
+            description: "Anti-skid, load-bearing tiles for parking zones.",
             icon: "parking"
           },
           {
             title: "Walkway Pavers",
-            description: "Slip-safe paving crafted for garden paths, courtyards, and walkways.",
+            description: "Slip-safe paving crafted for paths and courtyards.",
             icon: "walkway"
           },
           {
             title: "Kerbstones",
-            description: "Precision-cast concrete kerbstones for crisp borders and edge support.",
+            description: "Precision-cast concrete edges for clean borders.",
             icon: "kerb"
           },
           {
             title: "Driveway Paving",
-            description: "End-to-end paver supply and professional installation for driveways.",
+            description: "End-to-end paver supply and professional laying.",
             icon: "driveway"
           }
         ],
@@ -1023,7 +1154,12 @@
         } else {
           logoImg.alt = `${CONFIG.businessName} logo`;
           logoImg.addEventListener("error", showInitialsFallback, { once: true });
-          logoImg.src = CONFIG.logo;
+          if (logoImg.getAttribute("src") !== CONFIG.logo) {
+            logoImg.src = CONFIG.logo;
+          }
+          if (logoImg.complete && logoImg.naturalWidth === 0) {
+            showInitialsFallback();
+          }
         }
       }
 
@@ -1064,7 +1200,12 @@
           ? toTelUri(CONFIG.secondaryPhone)
           : "";
 
-        const cleanWa = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+        const rawWaDigits = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+        const countryDigits = String(CONFIG.countryCode || "").replace(/\D/g, "");
+        const cleanWa =
+          rawWaDigits.length === 10 && countryDigits
+            ? countryDigits + rawWaDigits
+            : rawWaDigits;
         const waHref =
           !isPlaceholder(CONFIG.whatsappNumber) && cleanWa
             ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(CONFIG.whatsappGreeting)}`
@@ -1110,6 +1251,8 @@
          Render Contact Info Cards (Mobile, Email, Address)
       --------------------------------------------------------------------- */
       function renderContactCards() {
+        document.getElementById("hours-badge").textContent = CONFIG.hours;
+
         const list = document.getElementById("contact-list");
         list.innerHTML = "";
 
@@ -1132,8 +1275,8 @@
             .join("");
 
           const ownerSub = !isPlaceholder(CONFIG.ownerName)
-            ? `<div class="info-sub">${CONFIG.ownerName} • Hours: ${CONFIG.hours}</div>`
-            : `<div class="info-sub">Hours: ${CONFIG.hours}</div>`;
+            ? `<div class="info-sub">${CONFIG.ownerName}</div>`
+            : "";
 
           mobileCard.innerHTML = `
             <div class="info-icon">${ICONS.phone}</div>
@@ -1198,8 +1341,10 @@
           const iconSvg = ICONS[service.icon] || ICONS.blocks;
           card.innerHTML = `
             <div class="service-icon">${iconSvg}</div>
-            <h3 class="service-title"></h3>
-            <p class="service-desc"></p>
+            <div>
+              <h3 class="service-title"></h3>
+              <p class="service-desc"></p>
+            </div>
           `;
           card.querySelector(".service-title").textContent = service.title;
           card.querySelector(".service-desc").textContent = service.description;
@@ -1211,6 +1356,13 @@
          Render Location & Directions
       --------------------------------------------------------------------- */
       function renderLocation() {
+        const coordsEl = document.getElementById("location-coords");
+        if (CONFIG.coordinates) {
+          coordsEl.textContent = `${CONFIG.coordinates.lat.toFixed(4)}° N, ${CONFIG.coordinates.lng.toFixed(4)}° E`;
+        } else {
+          coordsEl.hidden = true;
+        }
+
         const summary = document.getElementById("location-summary");
         summary.innerHTML = `<strong>${CONFIG.cityStateCountry}</strong>${CONFIG.addressLine} • ${CONFIG.hours}`;
 
@@ -1378,7 +1530,7 @@
          Render Footer
       --------------------------------------------------------------------- */
       function renderFooter() {
-        document.getElementById("footer-trust").textContent = CONFIG.trustBadges.join(" | ");
+        document.getElementById("footer-trust").textContent = CONFIG.trustBadges.join("  |  ");
         document.getElementById("footer-copy").textContent =
           `© ${CONFIG.copyrightYear} ${CONFIG.businessName}. All rights reserved.`;
       }
